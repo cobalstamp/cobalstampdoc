@@ -8,7 +8,7 @@
         <link rel="prefetch" href="_static/cobalstamp128.png" as="image">
 
     <link rel="shortcut icon" href="_static/cobalstamp96.ico"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Marking - Cobalstamp documentation 1.0.0</title>
+        <title>Marking - Cobalstamp documentation 1.2.1</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=acfd86a5" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Cobalstamp documentation 1.0.0</div></a>
+      <a href="index.html"><div class="brand">Cobalstamp documentation 1.2.1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
         <img class="sidebar-logo" src="_static/cobalstamp128.png" alt="Logo" />
     </div>
     
-    <span class="sidebar-brand-text">Cobalstamp documentation 1.0.0</span>
+    <span class="sidebar-brand-text">Cobalstamp documentation 1.2.1</span>
     
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -411,7 +411,7 @@ section at the end of this page.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="cobalstamp.detect">
-<span class="sig-prename descclassname"><span class="pre">cobalstamp.</span></span><span class="sig-name descname"><span class="pre">detect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wav</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cobalstamp.detect" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">cobalstamp.</span></span><span class="sig-name descname"><span class="pre">detect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wav</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">certify_results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cobalstamp.detect" title="Link to this definition">¶</a></dt>
 <dd><p>Detect a Cobalstamp watermark in an audio signal.
 In most cases the full audio is not uploaded to the server.
 The server returns its verdict as soon as possible.
@@ -424,6 +424,10 @@ by a subsequent call on the same audio.</p>
 <code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">1]</span></code>; one-dimensional mono, or two-dimensional
 <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_channels)</span></code> multi-channel).</p></li>
 <li><p><strong>fs</strong> (<em>float</em>) – Sampling rate in Hz.</p></li>
+<li><p><strong>certify_results</strong> (<em>bool</em>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code>, request the signed detection result
+certificate. The full audio needs to be uploaded to Cobalstamp server, and the
+verdict carries the <code class="docutils literal notranslate"><span class="pre">&quot;detection_certificate&quot;</span></code> field (below).
+Default <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -446,6 +450,49 @@ available on a subsequent detection of the same audio, as soon as possible.</p>
 </p>
 </dd>
 </dl>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;detection_certificate&quot;</span></code> field (present only when <code class="docutils literal notranslate"><span class="pre">certify_results=True</span></code>
+and the verdict is final): a base64 string, the signed detection result
+certificate. It binds the SHA-256 hash of the submitted audio bytes,
+the detection service identifier, a timestamp, and the verdict.
+You can verify it against the submitted audio with the C2PA tooling (ex.
+<code class="docutils literal notranslate"><span class="pre">c2patool</span> <span class="pre">&lt;submitted.wav&gt;</span> <span class="pre">--external-manifest</span> <span class="pre">&lt;certificate.c2pa&gt;</span></code>).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cobalstamp.detect_file">
+<span class="sig-prename descclassname"><span class="pre">cobalstamp.</span></span><span class="sig-name descname"><span class="pre">detect_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wav_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">certify_results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cobalstamp.detect_file" title="Link to this definition">¶</a></dt>
+<dd><p>Detect a Cobalstamp watermark in a WAV file, and verify the C2PA
+manifest embedded in it (if any). The watermark flow is
+the same as <a class="reference internal" href="#cobalstamp.detect" title="cobalstamp.detect"><code class="xref py py-func docutils literal notranslate"><span class="pre">cobalstamp.detect()</span></code></a> with the extra manifest verification.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>wav_path</strong> (<em>str</em>) – Path of the input WAV file.</p></li>
+<li><p><strong>certify_results</strong> (<em>bool</em>) – as in <a class="reference internal" href="#cobalstamp.detect" title="cobalstamp.detect"><code class="xref py py-func docutils literal notranslate"><span class="pre">cobalstamp.detect()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The server’s verdict as a dictionary (the same shapes as
+<a class="reference internal" href="#cobalstamp.detect" title="cobalstamp.detect"><code class="xref py py-func docutils literal notranslate"><span class="pre">cobalstamp.detect()</span></code></a>, including the <code class="docutils literal notranslate"><span class="pre">&quot;detection_certificate&quot;</span></code>
+field when <code class="docutils literal notranslate"><span class="pre">certify_results=True</span></code>), extended with the C2PA fields below.</p>
+</dd>
+</dl>
+<p>C2PA fields (present on every <code class="docutils literal notranslate"><span class="pre">detect_file</span></code> verdict):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;c2pa_present&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">bool</span></code>; whether the file carries a <code class="docutils literal notranslate"><span class="pre">C2PA</span></code>
+chunk.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;signer&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">str</span></code>; <code class="docutils literal notranslate"><span class="pre">&quot;cobalstamp&quot;</span></code> when the manifest’s signature
+chains to a Cobalstamp trust root, <code class="docutils literal notranslate"><span class="pre">&quot;unknown&quot;</span></code> otherwise (including
+when there is no <code class="docutils literal notranslate"><span class="pre">C2PA</span></code> chunk).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;pool&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">str</span></code>; the Cobalstamp pool of the signing root
+(<code class="docutils literal notranslate"><span class="pre">&quot;self-declared&quot;</span></code>); present only when <code class="docutils literal notranslate"><span class="pre">&quot;signer&quot;</span></code> is
+<code class="docutils literal notranslate"><span class="pre">&quot;cobalstamp&quot;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;c2pa_manifest&quot;</span></code>: the C2PA crJSON document of the manifest store
+(<a class="reference external" href="https://spec.c2pa.org/specifications/specifications/2.5/crJSON/crjson-format.html">https://spec.c2pa.org/specifications/specifications/2.5/crJSON/crjson-format.html</a>).
+Present only when a store view could be produced.</p></li>
+</ul>
+<p>The watermark verdict and the C2PA verification are independent: a
+failure of one never affects the other.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -627,6 +674,7 @@ Please declare the AI origin explicitly, with one of the AI short names above.</
 <li><a class="reference internal" href="#cobalstamp.mark"><code class="docutils literal notranslate"><span class="pre">cobalstamp.mark()</span></code></a></li>
 <li><a class="reference internal" href="#cobalstamp.mark_file"><code class="docutils literal notranslate"><span class="pre">cobalstamp.mark_file()</span></code></a></li>
 <li><a class="reference internal" href="#cobalstamp.detect"><code class="docutils literal notranslate"><span class="pre">cobalstamp.detect()</span></code></a></li>
+<li><a class="reference internal" href="#cobalstamp.detect_file"><code class="docutils literal notranslate"><span class="pre">cobalstamp.detect_file()</span></code></a></li>
 <li><a class="reference internal" href="#cobalstamp.forget_test_mark"><code class="docutils literal notranslate"><span class="pre">cobalstamp.forget_test_mark()</span></code></a></li>
 </ul>
 </li>
@@ -645,7 +693,7 @@ Please declare the AI origin explicitly, with one of the AI short names above.</
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=a12e3537"></script>
+</div><script src="_static/documentation_options.js?v=e06d9d47"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
