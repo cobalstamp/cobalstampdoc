@@ -8,7 +8,7 @@
         <link rel="prefetch" href="_static/cobalstamp128.png" as="image">
 
     <link rel="shortcut icon" href="_static/cobalstamp96.ico"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Marking - Cobalstamp documentation 1.2.3</title>
+        <title>Marking - Cobalstamp documentation 1.3.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=acfd86a5" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Cobalstamp documentation 1.2.3</div></a>
+      <a href="index.html"><div class="brand">Cobalstamp documentation 1.3.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
         <img class="sidebar-logo" src="_static/cobalstamp128.png" alt="Logo" />
     </div>
     
-    <span class="sidebar-brand-text">Cobalstamp documentation 1.2.3</span>
+    <span class="sidebar-brand-text">Cobalstamp documentation 1.3.0</span>
     
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -304,8 +304,8 @@ or two-dimensional <code class="docutils literal notranslate"><span class="pre">
 <li><p><strong>fs</strong> (<em>float</em>) – Sampling rate of the audio signal in Hz.</p></li>
 <li><p><strong>media_type</strong> (<em>str</em>) – The AI-related type of the audio: <code class="docutils literal notranslate"><span class="pre">&quot;not_ai&quot;</span></code>
 when it is not AI-related, <code class="docutils literal notranslate"><span class="pre">&quot;ai_generated&quot;</span></code> when it is AI-generated
-(ex. text-to-audio), <code class="docutils literal notranslate"><span class="pre">&quot;ai_transformed&quot;</span></code> when it is produced by an
-AI transformation process (audio-to-audio), <code class="docutils literal notranslate"><span class="pre">&quot;ai&quot;</span></code> when it is
+(ex. text-to-audio), <code class="docutils literal notranslate"><span class="pre">&quot;ai_modified&quot;</span></code> when it is produced by an
+AI modification process (audio-to-audio), <code class="docutils literal notranslate"><span class="pre">&quot;ai&quot;</span></code> when it is
 AI-related and the type is unspecified.</p></li>
 <li><p><strong>is_test</strong> (<em>bool</em>) – Test-mode flag (default <code class="docutils literal notranslate"><span class="pre">True</span></code>). Test marks
 (<code class="docutils literal notranslate"><span class="pre">is_test=True</span></code>) can be forgotten with <a class="reference internal" href="#cobalstamp.forget_test_mark" title="cobalstamp.forget_test_mark"><code class="xref py py-func docutils literal notranslate"><span class="pre">cobalstamp.forget_test_mark()</span></code></a>.
@@ -372,7 +372,7 @@ when it exists).</p></li>
 C2PA credential; <code class="docutils literal notranslate"><span class="pre">None</span></code> omits them. All keys except
 <code class="docutils literal notranslate"><span class="pre">&quot;digitalSourceType&quot;</span></code> are written to the <code class="docutils literal notranslate"><span class="pre">c2pa.ai-disclosure</span></code>
 assertion and only used when <code class="docutils literal notranslate"><span class="pre">media_type</span></code> is an AI value
-(<code class="docutils literal notranslate"><span class="pre">&quot;ai_generated&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ai_transformed&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ai&quot;</span></code>) — passing them
+(<code class="docutils literal notranslate"><span class="pre">&quot;ai_generated&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ai_modified&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ai&quot;</span></code>) — passing them
 with <code class="docutils literal notranslate"><span class="pre">media_type=&quot;not_ai&quot;</span></code> is an error. <code class="docutils literal notranslate"><span class="pre">&quot;digitalSourceType&quot;</span></code> is
 used for both AI and non-AI declarations. Every field is optional;
 omit the ones you do not have. Leading and trailing whitespace is
@@ -438,7 +438,7 @@ identifier of the entity that marked the audio; the key is omitted
 when the mark is anonymous (no provider identity disclosed),
 including when the mark is from your own account; <code class="docutils literal notranslate"><span class="pre">media_type</span></code> is
 the value they declared: <code class="docutils literal notranslate"><span class="pre">&quot;not_ai&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ai_generated&quot;</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&quot;ai_transformed&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ai&quot;</span></code> (AI, type unspecified); <code class="docutils literal notranslate"><span class="pre">None</span></code>
+<code class="docutils literal notranslate"><span class="pre">&quot;ai_modified&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ai&quot;</span></code> (AI, type unspecified); <code class="docutils literal notranslate"><span class="pre">None</span></code>
 when the stored value is ambiguous; <code class="docutils literal notranslate"><span class="pre">is_test</span></code> says the mark is a test
 mark; <code class="docutils literal notranslate"><span class="pre">mark_id</span></code> is the mark
 id of the verified marking (the id <code class="docutils literal notranslate"><span class="pre">cobalstamp.mark()</span></code> returns),
@@ -539,7 +539,7 @@ It is written in the metadata.</p>
 <p>This list is revised over time and likely to grow, so it can’t be used directly
 in the watermark.
 This is the reason why Cobalstamp uses a limited set of values
-for <code class="docutils literal notranslate"><span class="pre">media_type</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;not_ai&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ai_generated&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ai_transformed&quot;</span></code>
+for <code class="docutils literal notranslate"><span class="pre">media_type</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;not_ai&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ai_generated&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ai_modified&quot;</span></code>
 or <code class="docutils literal notranslate"><span class="pre">&quot;ai&quot;</span></code> (AI, type unspecified).</p>
 <p>If you set a value to the <code class="docutils literal notranslate"><span class="pre">&quot;digitalSourceType&quot;</span></code> key of the <code class="docutils literal notranslate"><span class="pre">ai_disclosure</span></code> dict,
 the media_type will be forced to the corresponding value below.</p>
@@ -597,7 +597,7 @@ the <code class="docutils literal notranslate"><span class="pre">&quot;digitalSo
 <td><p>ai</p></td>
 </tr>
 <tr class="row-even"><td><p>compositeWithTrainedAlgorithmicMedia</p></td>
-<td><p>ai_transformed</p></td>
+<td><p>ai_modified</p></td>
 </tr>
 <tr class="row-odd"><td><p>trainedAlgorithmicMedia</p></td>
 <td><p>ai_generated</p></td>
@@ -693,7 +693,7 @@ Please declare the AI origin explicitly, with one of the AI short names above.</
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=29f23dcf"></script>
+</div><script src="_static/documentation_options.js?v=96647119"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
