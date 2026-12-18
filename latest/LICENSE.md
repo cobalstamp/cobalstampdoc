@@ -190,6 +190,21 @@ All passwords and API keys are stored exclusively in hashed format and are never
 
 The Company endeavors to keep the Websites and Products updated with the latest security patches and cryptographic libraries. For Products installed or deployed by you, it is your responsibility to apply updates to your systems in a timely manner.
 
+## 1.7.4 Signing certificates
+
+The Products sign the metadata of marked files with signing certificates issued by the Cobalstamp certification authority (the "CA").
+Phoneshift operates the CA and is its sole subscriber.
+Phoneshift obtains every signing certificate and controls every signing private key, and no other entity subscribes to the CA.
+Claim-signing leaf certificates are issued one per Cobalstamp API key.
+Each claim-signing leaf certificate is linked to a single API key and is used by the watermarking service to sign the metadata of the files marked under that Cobalstamp API key.
+The holder of a Cobalstamp API key does not receive, hold, or control the signing private key of the linked claim-signing leaf certificate.
+That private key is held and used only by the watermarking service.
+Holders of Cobalstamp API keys and Subscriber Accounts are not subscribers of the CA; they use the watermarking service under these Terms.
+You remain fully responsible for safeguarding your Cobalstamp API key, in accordance with Section 1.8.6.
+Because each claim-signing leaf certificate is linked to a single Cobalstamp API key, you are therefore indirectly responsible for the claim-signing leaf certificate linked to your Cobalstamp API key, and for every mark signed under that API key with that certificate.
+The license granted to you under these Terms is conditioned upon your compliance with this responsibility.
+Any failure to safeguard your Cobalstamp API key as required by Section 1.8.6 constitutes a material breach of these Terms and entitles the Company to immediate Termination without compensation under Section 2.1.6.
+
 
 ## 1.8 Abuse, misuse and unacceptable use
 
